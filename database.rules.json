@@ -10,17 +10,19 @@
     },
     "customers": {
       ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
-      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'"
     },
     "emiAccounts": {
+      ".indexOn": ["customerUid"],
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (query.orderByChild === 'customerUid' && query.equalTo === auth.uid))",
       "$id": {
-        ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || data.child('customerUid').val() === auth.uid)",
         ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'"
       }
     },
     "payments": {
+      ".indexOn": ["customerUid"],
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (query.orderByChild === 'customerUid' && query.equalTo === auth.uid))",
       "$id": {
-        ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || data.child('customerUid').val() === auth.uid || (!data.exists() && newData.child('customerUid').val() === auth.uid))",
         ".write": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'admin') || (!data.exists() && newData.child('customerUid').val() === auth.uid && newData.child('status').val() === 'pending'))"
       }
     }

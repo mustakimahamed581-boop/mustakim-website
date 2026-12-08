@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && ((auth.uid === $uid && !data.exists() && newData.child('role').val() === 'customer') || root.child('users').child(auth.uid).child('role').val() === 'admin')"
+      }
+    },
+    "customers": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'
+    },
+    "emiAccounts": {
+      "$id": {
+        ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || data.child('customerUid').val() === auth.uid)",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'"
+      }
+    },
+    "payments": {
+      "$id": {
+        ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || data.child('customerUid').val() === auth.uid || (!data.exists() && newData.child('customerUid').val() === auth.uid))",
+        ".write": "auth != null && ((root.child('users').child(auth.uid).child('role').val() === 'admin') || (!data.exists() && newData.child('customerUid').val() === auth.uid && newData.child('status').val() === 'pending'))"
+      }
+    }
+  }
+}
